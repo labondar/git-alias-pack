@@ -1,0 +1,12 @@
+# Entry point for the alias pack.
+[include]
+	path = aliases.gitconfig
+[core]
+	editor = vi
+	pager = less -FRX
+[init]
+	defaultBranch = main
+[push]
+	default = simple
+[alias]
+	aliases = config --get-regexp ^alias

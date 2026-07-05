@@ -1,0 +1,28 @@
+# Short aliases for inspection, review, and branch work.
+[alias]
+	st = status --short --branch
+	co = checkout
+	sw = switch
+	br = branch
+	ba = branch --all --verbose
+	bd = branch --delete
+	lg = log --graph --decorate --oneline --abbrev-commit
+	ll = log --oneline --decorate -n 20
+	last = log -1 --stat
+	who = shortlog --summary --numbered
+	df = diff --stat
+	dw = diff --word-diff
+	ds = diff --staged
+	show = show --stat
+	unstage = restore --staged
+	undo = reset --soft HEAD~1
+	amend = commit --amend --no-edit
+	ci = commit
+	ca = commit --amend
+	fetchall = fetch --all --prune
+	remotes = remote --verbose
+	tags = tag --list --sort=-creatordate
+	cleanup = clean -fd
+	ignored = status --ignored --short
+	root = rev-parse --show-toplevel
+	recent = branch --sort=-committerdate --format='%(refname:short) %(committerdate:relative)'
