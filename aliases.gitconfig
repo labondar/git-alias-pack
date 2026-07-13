@@ -26,3 +26,4 @@
 	ignored = status --ignored --short
 	root = rev-parse --show-toplevel
 	recent = branch --sort=-committerdate --format='%(refname:short) %(committerdate:relative)'
+	pushf = !bash "$(git rev-parse --show-toplevel)/git-guard.sh"
