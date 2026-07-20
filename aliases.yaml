@@ -1,0 +1,80 @@
+version: 1
+defaults:
+  protected_branches:
+    - main
+    - master
+    - release
+    - "release/*"
+aliases:
+  - name: st
+    command: status --short --branch
+    category: inspect
+    description: Compact working tree status.
+  - name: co
+    command: checkout
+    category: branch
+    description: Checkout an existing branch or path.
+  - name: sw
+    command: switch
+    category: branch
+    description: Switch branches without detaching.
+  - name: br
+    command: branch
+    category: branch
+    description: List local branches.
+  - name: ba
+    command: branch --all --verbose
+    category: branch
+    description: List local and remote branches with tracking data.
+  - name: lg
+    command: log --graph --decorate --oneline --abbrev-commit
+    category: inspect
+    description: Compact commit graph.
+  - name: ll
+    command: log --oneline --decorate -n 20
+    category: inspect
+    description: Recent commits with refs.
+  - name: last
+    command: log -1 --stat
+    category: inspect
+    description: Show the latest commit and changed files.
+  - name: df
+    command: diff --stat
+    category: review
+    description: Summarize unstaged changes.
+  - name: ds
+    command: diff --staged
+    category: review
+    description: Review staged changes before committing.
+  - name: unstage
+    command: restore --staged
+    category: review
+    description: Remove paths from the index without touching the worktree.
+  - name: undo
+    command: reset --soft HEAD~1
+    category: history
+    description: Move the branch back one commit and keep changes staged.
+  - name: amend
+    command: commit --amend --no-edit
+    category: history
+    description: Add staged changes to the latest commit.
+  - name: fetchall
+    command: fetch --all --prune
+    category: sync
+    description: Refresh every remote and prune deleted refs.
+  - name: root
+    command: rev-parse --show-toplevel
+    category: inspect
+    description: Print the repository root.
+  - name: recent
+    command: branch --sort=-committerdate --format='%(refname:short) %(committerdate:relative)'
+    category: branch
+    description: List branches by most recent commit.
+  - name: pushf
+    command: '!bash "$(git rev-parse --show-toplevel)/git-guard.sh"'
+    category: guarded
+    description: Force-push through the guard using a lease.
+  - name: pushd
+    command: '!bash "$(git rev-parse --show-toplevel)/git-guard.sh" --dry-run'
+    category: guarded
+    description: Preview the guarded push command.
