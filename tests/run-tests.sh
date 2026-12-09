@@ -101,6 +101,17 @@ case "$output" in
   *) fail 'dry run uses lease' ;;
 esac
 
+if output="$(bash git-guard.sh --remote upstream --branch feature/index --dry-run)"; then
+  pass 'remote override dry run'
+else
+  fail 'remote override dry run'
+fi
+
+case "$output" in
+  *'git push upstream'*) pass 'remote override uses upstream' ;;
+  *) fail 'remote override uses upstream' ;;
+esac
+
 if [ "$failures" -ne 0 ]; then
   printf '%d test(s) failed\n' "$failures" >&2
   exit 1
